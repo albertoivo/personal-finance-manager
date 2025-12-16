@@ -2,8 +2,7 @@
 from balance.balance import Balance
 from balance.balance_observer import LowBalanceAlertObserver
 from balance.balance_observer import PrintObserver
-from transaction.transaction import Transaction
-from transaction.transaction_category import TransactionCategory
+from transaction.transaction_factory import TransactionFactory
 from transaction.transaction_adapter import TransactionAdapter
 from transaction.external_income_transaction import ExternalFreelanceIncome
 
@@ -22,12 +21,12 @@ def main():
     balance.register_observer(print_observer)
     balance.register_observer(low_balance_observer)
 
-    # Create standard transactions
+    # Create standard transactions using Factory Method pattern
     transactions = [
-        Transaction(100, TransactionCategory.INCOME),
-        Transaction(50, TransactionCategory.EXPENSE),
-        Transaction(200, TransactionCategory.INCOME),
-        Transaction(75, TransactionCategory.EXPENSE),
+        TransactionFactory.create_income(100),
+        TransactionFactory.create_expense(50),
+        TransactionFactory.create_income(200),
+        TransactionFactory.create_expense(75),
     ]
 
     # Create an external income transaction (via Adapter pattern)
