@@ -96,6 +96,20 @@ This project demonstrates the following design patterns:
 - Enables exhaustive pattern matching in conditionals
 - Used throughout the codebase in `Transaction`, `Balance.apply_transaction()`, and `TransactionAdapter`
 
+### 5. Factory Method Pattern
+**Location:** `transaction/transaction_factory.py` - `TransactionFactory` class
+
+**Purpose:** Provides a centralized way to create Transaction objects, encapsulating the creation logic and eliminating the need to specify transaction categories directly.
+
+**Implementation:** The TransactionFactory class provides static methods `create_income()` and `create_expense()` that return properly configured Transaction objects. This simplifies transaction creation and makes the code more readable.
+
+**Benefits:**
+- Simplifies transaction creation with intuitive method names
+- Encapsulates the Transaction construction logic
+- Reduces code duplication by centralizing object creation
+- Makes it easy to modify transaction creation logic in one place
+- Improves code readability in client code (e.g., `TransactionFactory.create_income(100)` vs `Transaction(100, TransactionCategory.INCOME)`)
+
 ## Design Pattern Reflection
 
 ### Why These Patterns Were Chosen
@@ -107,6 +121,8 @@ This project demonstrates the following design patterns:
 **Adapter Pattern** was necessary because real-world applications often need to integrate with external systems that have different data formats. Rather than forcing external systems to match our internal structure (or vice versa), the Adapter pattern allows seamless integration while keeping our core Transaction model clean and independent of external dependencies.
 
 **Enum Pattern** was chosen to enforce type safety for transaction categories. Without it, we would need to use string literals ("income", "expense"), which are error-prone and difficult to refactor. The Enum provides compile-time safety, prevents invalid values, and makes the code more maintainable and self-documenting.
+
+**Factory Method Pattern** was chosen to simplify and centralize the creation of Transaction objects. Instead of requiring client code to know about TransactionCategory and construct transactions directly, the factory provides intuitive methods like `create_income()` and `create_expense()`. This encapsulates the creation logic and makes the code more readable and maintainable.
 
 ### Trade-offs and Challenges
 
@@ -126,9 +142,13 @@ This project demonstrates the following design patterns:
 - **Challenge:** Python's Enum requires importing from the enum module and is more verbose than simple strings.
 - **Trade-off:** Adding new transaction categories requires modifying the Enum class, which could break existing code if not handled carefully. However, this is actually a benefit as it forces developers to explicitly handle new cases.
 
+**Factory Method Pattern Trade-offs:**
+- **Challenge:** Adding another layer of abstraction for simple object creation might seem unnecessary for small projects.
+- **Trade-off:** The factory hides the Transaction constructor details, which could make it less obvious what parameters a Transaction requires. However, this is mitigated by the self-documenting method names and simplifies the client code significantly.
+
 ### Lessons Learned
 
-The combination of these four patterns creates a robust, maintainable architecture. The Singleton ensures data consistency, the Observer pattern provides flexibility for notifications, the Adapter enables external integrations, and the Enum enforces type safety. Each pattern addresses a specific concern while working together harmoniously in the overall system design.
+The combination of these five patterns creates a robust, maintainable architecture. The Singleton ensures data consistency, the Observer pattern provides flexibility for notifications, the Adapter enables external integrations, the Enum enforces type safety, and the Factory Method simplifies object creation. Each pattern addresses a specific concern while working together harmoniously in the overall system design.
 
 ## Built With
 
